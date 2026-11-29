@@ -7,10 +7,16 @@ name = "cloud-ledger-pipeline"
 version = "0.1.0"
 description = "Cloud ledger data pipeline"
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.0", "psycopg[binary]", "python-dotenv"]
+dependencies = [
+  "pydantic>=2.0",
+  "psycopg[binary]",
+  "python-dotenv",
+  "boto3",
+  "aws-lambda-powertools",
+]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "moto[s3]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
