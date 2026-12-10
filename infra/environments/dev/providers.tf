@@ -12,9 +12,11 @@ terraform {
 provider "aws" {
   region = "us-east-2"
 
-  tags {
+  default_tags {
+    tags = {
     Project     = "cloud-ledger-pipeline"
     Environment = "dev"
     ManagedBy   = "terraform"
+    }
   }
 }
