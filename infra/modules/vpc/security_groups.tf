@@ -1,7 +1,7 @@
 resource "aws_security_group" "lambda" {
   name_prefix = "${local.name_prefix}-lambda-"
   description = "Security group for private VPC Lambda functions"
-  vpc_id      = aws_vpc.this.id
+  vpc_id      = aws_vpc.main.id
 
   tags = {
     Name = "${local.name_prefix}-lambda-sg"
@@ -11,7 +11,7 @@ resource "aws_security_group" "lambda" {
 resource "aws_security_group" "rds" {
   name_prefix = "${local.name_prefix}-rds-"
   description = "Security group for isolated RDS PostgreSQL instance"
-  vpc_id      = aws_vpc.this.id
+  vpc_id      = aws_vpc.main.id
 
   tags = {
     Name = "${local.name_prefix}-rds-sg"
