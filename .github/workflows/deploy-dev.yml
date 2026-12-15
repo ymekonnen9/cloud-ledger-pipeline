@@ -1,0 +1,79 @@
+name: Deploy Dev
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    environment: dev
+
+    env:
+      AWS_REGION: us-east-2
+      TF_VAR_db_master_password: ${{ secrets.DEV_DB_MASTER_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN_DEV }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Linux Lambda deployment package
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_OUT="infra/modules/compute/build/ledger_lambda.zip"
+          STAGING_DIR="$(mktemp -d)"
+          PKG_DIR="$STAGING_DIR/pkg"
+          BUNDLE_DIR="$STAGING_DIR/bundle"
+          mkdir -p "$PKG_DIR" "$BUNDLE_DIR" "$(dirname "$ZIP_OUT")"
+
+          python -m pip install --no-cache-dir --upgrade \
+            --platform manylinux2014_x86_64 \
+            --implementation cp \
+            --python-version 3.12 \
+            --only-binary=:all: \
+            -r requirements.txt \
+            -t "$PKG_DIR"
+
+          cp -r "$PKG_DIR"/. "$BUNDLE_DIR"/
+          mkdir -p "$BUNDLE_DIR/ledger"
+          cp -r src/ledger/. "$BUNDLE_DIR/ledger"/
+
+          (cd "$BUNDLE_DIR" && zip -qr "$GITHUB_WORKSPACE/$ZIP_OUT" .)
+          rm -rf "$STAGING_DIR"
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ">= 1.11.0"
+
+      - name: Terraform Init
+        working-directory: infra/environments/dev
+        run: terraform init
+
+      - name: Terraform Plan
+        working-directory: infra/environments/dev
+        run: |
+          terraform plan \
+            -var="raw_intake_bucket_name=${{ vars.DEV_RAW_INTAKE_BUCKET_NAME }}" \
+            -out=tfplan
+
+      - name: Terraform Apply
+        working-directory: infra/environments/dev
+        run: terraform apply -auto-approve tfplan

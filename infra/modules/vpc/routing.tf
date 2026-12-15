@@ -1,15 +1,15 @@
-resource "aws_route_table" "public"{
+resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
 
-    tags = {
+  tags = {
     Name = "${local.name_prefix}-public-rt"
   }
 }
 
-resource "aws_route_table" "private"{
+resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
 
-    tags = {
+  tags = {
     Name = "${local.name_prefix}-private-app-rtb"
   }
 }
@@ -22,10 +22,10 @@ resource "aws_route_table" "isolated" {
   }
 }
 
-resource "aws_route" "public_route"{
-  route_table_id = aws_route_table.public.id
+resource "aws_route" "public_route" {
+  route_table_id         = aws_route_table.public.id
   destination_cidr_block = "0.0.0.0/0"
-  gateway_id = aws_internet_gateway.main.id
+  gateway_id             = aws_internet_gateway.gateway.id
 }
 
 resource "aws_route_table_association" "public" {

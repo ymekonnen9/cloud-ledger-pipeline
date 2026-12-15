@@ -1,0 +1,4 @@
+aws_region             = "us-east-2"
+name_prefix            = "dev-ledger"
+raw_intake_bucket_name = "replace-with-globally-unique-dev-ledger-intake-bucket"
+s3_archive_prefix      = ""

@@ -1,6 +1,3 @@
-output "current_region"{
-  value = data.aws_region.current.region
-}
 output "vpc_id" {
   description = "ID of the VPC"
   value       = aws_vpc.main.id
@@ -8,17 +5,17 @@ output "vpc_id" {
 
 output "public_subnet_ids" {
   description = "Subnet IDs for the public tier across AZs"
-  value       = [for s in aws_subnet.public : s.id]
+  value       = aws_subnet.public[*].id
 }
 
 output "private_app_subnet_ids" {
   description = "Subnet IDs for the private app tier across AZs"
-  value       = [for s in aws_subnet.private_app : s.id]
+  value       = aws_subnet.private[*].id
 }
 
 output "isolated_db_subnet_ids" {
   description = "Subnet IDs for the isolated database tier across AZs"
-  value       = [for s in aws_subnet.isolated_db : s.id]
+  value       = aws_subnet.isolated[*].id
 }
 
 output "lambda_security_group_id" {
