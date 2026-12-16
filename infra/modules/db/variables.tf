@@ -1,9 +1,9 @@
-variable "project"{
-   type = string
-   default = "cloud_ledger_pipeline"
+variable "project" {
+  type    = string
+  default = "cloud_ledger_pipeline"
 }
 
-variable "environment"{
+variable "environment" {
   type = string
 }
 

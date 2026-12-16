@@ -32,10 +32,10 @@ resource "aws_db_instance" "this" {
   publicly_accessible    = false
   port                   = 5432
 
-  backup_retention_period = var.backup_retention_period
-  skip_final_snapshot     = var.skip_final_snapshot
-  final_snapshot_identifier = var.skip_final_snapshot ? null : "${local.name_prefix}-final-snapshot"
-  deletion_protection     = var.deletion_protection
+  backup_retention_period    = var.backup_retention_period
+  skip_final_snapshot        = var.skip_final_snapshot
+  final_snapshot_identifier  = var.skip_final_snapshot ? null : "${local.name_prefix}-final-snapshot"
+  deletion_protection        = var.deletion_protection
   auto_minor_version_upgrade = true
 
   tags = {

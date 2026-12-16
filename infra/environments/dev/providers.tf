@@ -14,9 +14,9 @@ provider "aws" {
 
   default_tags {
     tags = {
-    Project     = "cloud-ledger-pipeline"
-    Environment = "dev"
-    ManagedBy   = "terraform"
+      Project     = "cloud-ledger-pipeline"
+      Environment = "dev"
+      ManagedBy   = "terraform"
     }
   }
 }

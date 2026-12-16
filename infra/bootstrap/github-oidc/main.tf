@@ -19,7 +19,7 @@ locals {
   allowed_sub_patterns = trim(var.github_environment, " ") != "" ? [
     "repo:${var.github_org}@*/${var.github_repo}@*:environment:${var.github_environment}",
     "repo:${var.github_org}/${var.github_repo}:environment:${var.github_environment}",
-  ] : [
+    ] : [
     "repo:${var.github_org}@*/${var.github_repo}@*:ref:refs/heads/${var.github_branch}",
     "repo:${var.github_org}/${var.github_repo}:ref:refs/heads/${var.github_branch}",
   ]
@@ -43,7 +43,7 @@ data "aws_iam_policy_document" "github_oidc_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
-condition {
+    condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values   = local.allowed_sub_patterns
