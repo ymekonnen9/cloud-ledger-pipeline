@@ -42,11 +42,11 @@ try {
   Write-Host "Installing Linux dependencies from $RequirementsFile using $PythonImage..."
   docker run --rm `
     --platform linux/amd64 `
-    --entrypoint "" `
+    --entrypoint /var/lang/bin/python3 `
     -v "${reqPath}:/tmp/requirements.txt:ro" `
     -v "${sitePackages}:/out" `
     $PythonImage `
-    python3 -m pip install --no-cache-dir --upgrade -r /tmp/requirements.txt -t /out
+    -m pip install --no-cache-dir --upgrade -r /tmp/requirements.txt -t /out
 
   if ($LASTEXITCODE -ne 0) {
     throw "Docker pip install failed with exit code $LASTEXITCODE."

@@ -24,10 +24,9 @@ output "transfers_dlq_url" {
 }
 
 output "transfers_post_url" {
-  description = "Dev HTTP API POST /transfers URL"
-  value       = module.ingress.transfers_post_url
+  description = "Full POST endpoint URL for /transfers in dev."
+  value       = module.ingress.transfers_endpoint_url
 }
-
 output "worker_function_name" {
   description = "Dev worker Lambda function name"
   value       = module.compute.worker_function_name
