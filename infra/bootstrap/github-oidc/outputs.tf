@@ -8,7 +8,7 @@ output "deployer_role_arn" {
   value       = aws_iam_role.deployer.arn
 }
 
-output "allowed_sub_pattern" {
-  description = "GitHub OIDC sub claim pattern permitted to assume the role"
-  value       = local.allowed_sub_pattern
+output "allowed_sub_patterns" {
+  description = "Allowed GitHub OIDC subject patterns for the deployer role"
+  value       = local.allowed_sub_patterns
 }
