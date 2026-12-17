@@ -12,6 +12,30 @@ permissions:
 jobs:
   python-tests:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ledger_user
+          POSTGRES_PASSWORD: ledger_password
+          POSTGRES_DB: ledger_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PYTHONPATH: src
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ledger_user
+      POSTGRES_PASSWORD: ledger_password
+      POSTGRES_DB: ledger_test
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,7 +51,8 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
-          pip install pytest
+          pip install --no-build-isolation --no-deps -e .
+          pip install pytest moto
 
       - name: Run pytest
         run: pytest
@@ -51,9 +76,3 @@ jobs:
         run: |
           terraform init -backend=false
           terraform validate
-
-      # - name: Init and validate prod
-      #   working-directory: infra/environments/prod
-      #   run: |
-      #     terraform init -backend=false
-      #     terraform validate
