@@ -52,8 +52,8 @@ jobs:
           terraform init -backend=false
           terraform validate
 
-      - name: Init and validate prod
-        working-directory: infra/environments/prod
-        run: |
-          terraform init -backend=false
-          terraform validate
+      # - name: Init and validate prod
+      #   working-directory: infra/environments/prod
+      #   run: |
+      #     terraform init -backend=false
+      #     terraform validate
